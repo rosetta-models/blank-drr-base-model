@@ -20,8 +20,6 @@
         <rosetta.bundle.version>11.143.0</rosetta.bundle.version>
 
         <xtext.version>2.38.0</xtext.version>
-        <mwe.version>1.22.0</mwe.version>
-        <mwe2.version>2.28.0</mwe2.version>
         <guice.version>6.0.0</guice.version>
 
         <commons-csv.version>1.14.1</commons-csv.version>
