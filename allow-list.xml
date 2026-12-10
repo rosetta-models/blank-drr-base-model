@@ -16,18 +16,6 @@
         <packageUrl regex="true">^pkg:maven/org\.eclipse\.platform/.*$</packageUrl>
         <cve>CVE-2020-27225</cve>
     </suppress>
-    <!-- False positive: CVE-2019-10249 affects Eclipse Xtext before 2.18.0. This project
-    builds against Xtext 2.38.0; the flagged artifact is org.eclipse.emf.codegen.ecore.xtext,
-    whose own artifact version (1.8.0) is unrelated to the Xtext release train.
-    dependency-check maps that 1.8.0 onto cpe:2.3:a:eclipse:xtext:1.8.0 and so reads it as a
-    pre-2.18.0 Xtext. -->
-    <suppress>
-        <notes><![CDATA[
-        False positive - artifact version is not the Xtext version. See comment above.
-        ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.eclipse\.emf/org\.eclipse\.emf\.codegen\.ecore\.xtext@.*$</packageUrl>
-        <cve>CVE-2019-10249</cve>
-    </suppress>
     <!-- No fix released yet: CVE-2026-142546, CVSS 8.7, reported by OSS Index against
     jackson-databind-2.23.0.jar. The flaw is unbounded re-buffering in TokenBuffer, for example
     for nested polymorphic values whose type id comes after other properties, or Id.DEDUCTION.
