@@ -16,31 +16,22 @@
         <packageUrl regex="true">^pkg:maven/org\.eclipse\.platform/.*$</packageUrl>
         <cve>CVE-2020-27225</cve>
     </suppress>
-    <!-- False positive: CVE-2019-10249 affects Eclipse Xtext before 2.18.0. This project
-    builds against Xtext 2.38.0; the flagged artifact is org.eclipse.emf.codegen.ecore.xtext,
-    whose own artifact version (1.8.0) is unrelated to the Xtext release train.
-    dependency-check maps that 1.8.0 onto cpe:2.3:a:eclipse:xtext:1.8.0 and so reads it as a
-    pre-2.18.0 Xtext. -->
-    <suppress>
+    <!-- No fix released yet: CVE-2026-142546, CVSS 8.7, reported by OSS Index against
+    jackson-databind-2.23.0.jar. The flaw is unbounded re-buffering in TokenBuffer, for example
+    for nested polymorphic values whose type id comes after other properties, or Id.DEDUCTION.
+    Jackson fixed it in FasterXML/jackson-databind#6483, merged to the 2.21 branch on 2026-11-29,
+    but no release contains that fix yet: 2.23.0, the latest release, predates it, and 2.21.9 is
+    the newest 2.21.x on Maven Central (checked 2026-12-10). Not checked: whether this
+    repository's use of Jackson reaches the affected code. Expires 2026-12-17, so the scan
+    re-checks for a fixed Jackson. Scoped to jackson-databind 2.23.0, so a bump is scanned again. -->
+    <suppress until="2026-12-17Z">
         <notes><![CDATA[
-        False positive - artifact version is not the Xtext version. See comment above.
+        No upstream fix released yet - see comment above. CVE-2026-142546 (CVSS 8.7) on
+        jackson-databind 2.23.0. No fixed release as of 2026-12-10 (checked OSV.dev, the GitHub
+        Advisory Database, jackson-databind's tags and Maven Central). Expires 2026-12-17.
         ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.eclipse\.emf/org\.eclipse\.emf\.codegen\.ecore\.xtext@.*$</packageUrl>
-        <cve>CVE-2019-10249</cve>
-    </suppress>
-    <!-- False positive: OSS Index flags org.eclipse.emf.mwe.core 1.22.0 for CVE-2026-103383
-    (CVSS 9.2), whose description covers "Eclipse MWE <= 2.27.0". That is MWE's release
-    number, not mwe.core's own 1.x version: mwe.core 1.22.0 is the one released with MWE
-    2.28.0 (its parent POM is mwe2.plugins-parent 2.28.0), the first fixed release. The fix,
-    eclipse-mwe/mwe commit dc76c38660 (the v2.28.0 tag), removes the MWE 1 debugger the CVE
-    describes: the 1.15.0 jar has 41 classes under org/eclipse/emf/mwe/internal/core/debug/,
-    and 1.22.0 has none. Pinned to 1.22.0, so any other version is scanned again. -->
-    <suppress>
-        <notes><![CDATA[
-        False positive: mwe.core 1.22.0 ships with MWE 2.28.0, which fixes CVE-2026-103383. See comment above.
-        ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.eclipse\.emf/org\.eclipse\.emf\.mwe\.core@1\.22\.0$</packageUrl>
-        <cve>CVE-2026-103383</cve>
+        <packageUrl regex="true">^pkg:maven/com\.fasterxml\.jackson\.core/jackson\-databind@2\.23\.0$</packageUrl>
+        <cve>CVE-2026-142546</cve>
     </suppress>
     <!--
     Suppression file for the CVE scan (org.owasp:dependency-check-maven), passed
